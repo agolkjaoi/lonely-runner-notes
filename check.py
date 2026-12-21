@@ -6,6 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SUITE = (
+    ("endpoint.py",),
     ("triples.py",),
     ("dilations.py",),
     ("outliers.py", "--check"),
