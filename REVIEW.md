@@ -18,6 +18,14 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 - In the ordinary integer setting an exact finite test can evaluate all times $t=j/(u+v)$ with $u,v\in V$, allowing $u=v$, and $0\le j\le u+v$. At a maximum the piecewise linear lower envelope changes from a positive to a negative slope. This test can be expensive for large speeds.
 - Use $V=\{1,\dots,q-1\}$ as a control for equality. An argument purporting to prove strict separation for every input must fail on this family.
 
+## Supplement to the original review
+
+The [supplement](notes/supplement.md) revisits the first public version (112a171). Its three parts can be reviewed separately. All phases are zero and $n=q-1$.
+
+1. **A relation among the slower runners.** If $M(V)\le 1/n$ and $n\ge400$, §1 proposes that deleting the fastest $\lfloor n/15\rfloor$ runners leaves a relation with coefficients in $\{-1,0,1\}$ and odd support. This improves the order of the deletion bound in [prefix.md](notes/prefix.md). Check the local covering estimate (1), the slow-runner integral (3) and the Parseval argument (4). The additional argument in §1.4 enlarges the interval to give $\lfloor n/14\rfloor$ deletions for $n\ge1500$. Check the endpoint at distance $1/2$ and the weight $1-4kr$ in (4a). The argument concerns the largest speeds only.
+2. **A limitation of triple counts.** For the Erdős–Turán Sidon family in §2, all but $O(p^{5/2+o(1)})$ unordered triples have a relation with three nonzero coefficients bounded by $3p$ in absolute value. The sumset has maximum size and one explicit time gives $M(V)>1/p$. This example tests what can follow from counting triples alone.
+3. **A conditional density estimate.** Under the signed sumset hypothesis in B, put $h=\min_{g\ge1}|V\setminus g\{1,\ldots,q\}|$ for integer $g$. For fixed $0<\alpha<1$ and $h\ge q^\alpha$, §3 proposes $D_q(V)\ge c(h/q)^2$. It relies on the measure estimates in the original proofs, the Dumitru–Nacu stability theorem and Proposition C. Check the subsequence argument in (6), the cases that reach Corollary B, and the completion to exactly $q-1$ normalized speeds. Existence of a single time at distance at least $1/q$ does not imply the measure estimate.
+
 ## A. Sparse relations and changes in multiplicity
 
 Start with [triples.md](notes/triples.md). Let $T_L$ count ordered distinct speeds $u,v,w$ together with nonzero integer coefficients of absolute value at most $L$ satisfying $au+bv+cw=0$. Signs and multiples count separately. The proposed implication for $q\ge100000$ is
@@ -70,6 +78,7 @@ From the repository root, use Python 3.10 or newer and run `python -B check.py`.
 | `python -B checks/resonance.py --check` | Compares finite subset-sum expansions and checks a 28-speed example. |
 | `python -B checks/resonance.py --survey` | Compares two criteria on a fixed family of 600 speed sets. |
 | `python -B checks/prefix.py --check` | Checks finite Fourier inequalities, count thresholds and candidate grid times. |
+| `python -B checks/supplement.py` | Checks both rational margins, slow and fast windows, subset parity, the Sidon examples, and density bounds under completion. |
 
 The scripts test local identities and selected finite examples. They do not verify the asymptotic arguments, the external sources, or every calculation in the early exploratory notes. The subset-sum routines can use exponential space on arbitrary input.
 

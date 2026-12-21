@@ -12,6 +12,7 @@ SUITE = (
     ("resonance.py", "--check"),
     ("resonance.py", "--survey"),
     ("prefix.py", "--check"),
+    ("supplement.py",),
 )
 
 

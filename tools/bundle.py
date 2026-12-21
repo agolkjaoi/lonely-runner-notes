@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "share" / "ALL_NOTES.md"
 SOURCES = (
     "REVIEW.md",
+    "notes/supplement.md",
     "notes/triples.md",
     "notes/triple-support.md",
     "notes/outliers.md",
@@ -24,6 +25,7 @@ SOURCES = (
     "checks/outliers.py",
     "checks/resonance.py",
     "checks/prefix.py",
+    "checks/supplement.py",
     "check.py",
 )
 REPO = "https://github.com/agolkjaoi/lonely-runner-notes"
