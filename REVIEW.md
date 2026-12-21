@@ -1,0 +1,78 @@
+# Lonely Runner research notes · Independent review guide
+
+**Status as of 2026-12-21** — These AI-assisted drafts contain proposed partial results and finite checks. The general conjecture is unresolved in these notes. The arguments have not undergone independent peer review or formal verification. No priority claim is made.
+
+The detailed notes are in Japanese. This guide states the claims in English, distinguishes their dependencies, and identifies places where a proof review could be most useful. The section and equation numbers below refer to the individual source files.
+
+## Problem and conventions
+
+Fix one runner as stationary. The other runners start at the same point with distinct positive integer speeds $V$, with $q=|V|+1$. Write $\|x\|$ for the distance to the nearest integer. The target is
+
+$$
+M(V)=\max_{t\in[0,1]}\min_{v\in V}\|vt\|\ge1/q.
+$$
+
+For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as the measure of times in $[0,1]$ when all speeds in $A$ have distance strictly greater than $1/q$. Only the two notes about triples also allow arbitrary initial phases. Some earlier notes use $n=q-1$. Symbols such as $B$, $C$ and $k$ are local to each note.
+
+- $D_q(V)=0$ covers both equality and a counterexample. A counterexample requires a strict upper bound $M(V)<1/q$.
+- In the ordinary integer setting an exact finite test can evaluate all times $t=j/(u+v)$ with $u,v\in V$, allowing $u=v$, and $0\le j\le u+v$. At a maximum the piecewise linear lower envelope changes from a positive to a negative slope. This test can be expensive for large speeds.
+- Use $V=\{1,\dots,q-1\}$ as a control for equality. An argument purporting to prove strict separation for every input must fail on this family.
+
+## A. Sparse relations and changes in multiplicity
+
+Start with [triples.md](notes/triples.md). Let $T_L$ count ordered distinct speeds $u,v,w$ together with nonzero integer coefficients of absolute value at most $L$ satisfying $au+bv+cw=0$. Signs and multiples count separately. The proposed implication for $q\ge100000$ is
+
+$$
+T_{100000q}(A)\le 10^{-4}q^3
+\quad\Longrightarrow\quad D_q(A)>10^{-4},\qquad |A|\le q.
+$$
+
+The argument groups runners into pairs or singletons and estimates how often exactly one group changes its count under a fixed time shift. A smoothed third moment of $(X-1)(X-4)^2$ gives an opposing bound, where $X$ counts the runners within distance $1/q$ of the origin. Check §§3–5, especially the injection into triples, the conditional probability of opposite changes within a pair, and the errors in (8)–(11).
+
+[triple-support.md](notes/triple-support.md) asks how many **different unordered sets of three runners** must support a relation. Its proposed consequence for $D_q(V)=0$ and each fixed $\varepsilon>0$ is a lower bound
+
+$$
+c_\varepsilon q\left(\frac{\log q}{\log\log q}\right)^2
+$$
+
+for the number of such sets with coefficient bound $q^{1+\varepsilon}$, for sufficiently large $q$. The quantitative statement also allows an exceptional family of triples. Check the normalization by the gcd of each connected component, the lifting of frequency relations to representative speeds, and the uniformity of all constants when the size of the exceptional family grows. The two notes share the smoothing kernel and counting arguments. The second does not require the numerical conclusion of the first as an axiom.
+
+## B. Structured speed sets
+
+Read these files in order. A link labelled “previous note” inside a file can also be historical. The dependencies below concern the mathematical claims.
+
+1. [outliers.md](notes/outliers.md) proposes separation when all but a sufficiently small fixed fraction of speeds lie in $g\{1,\ldots,q\}$ for some positive integer $g$. The exceptional speeds have no height bound. Check the zero case of (5), the conditional probability in (8), the passage from a congruence to equality in §4, and the order of choosing the constants in §§5–6. Corollary B additionally uses the external stability theorem linked in §7. The external classification invoked in §8 is separate.
+2. [density.md](notes/density.md) uses the same windows. For fixed $0<\alpha<1$ and $q^\alpha\le k\le\delta q$, where $k$ is the number outside that progression, it proposes a lower bound of order $(k/q)^2$ for $D_q(V)$ and exhibits examples of the same order. Check disjointness of the intervals in (C1) and both cases of the residual count in §2.
+3. [dilations.md](notes/dilations.md) proposes an estimate for the measure of a union of inverse images under integer dilations. The main proof obligation is the comparison of ranks and measures across changes of scale in (3)–(7). The translated progression result uses Corollary B from the first file.
+4. [two-progressions.md](notes/two-progressions.md) treats two progressions with the same common difference and total length at most $(1+\delta)q$, allowing at most $\delta q$ exceptional speeds. Check the uniformity in the second starting point and denominator, the endpoint case in §5, and the sign changes in §8. The proposed sumset criterion in §7 further depends on the precise hypotheses of the cited Freiman and Jin structure theorems.
+
+The sumset criterion would give separation if, after removing at most $\varepsilon q$ speeds and choosing signs, the remaining set $A$ satisfied $|A+A|\le(3+\varepsilon)|A|$ for a sufficiently small absolute $\varepsilon>0$ and sufficiently large $q$.
+
+## C. Earlier approaches
+
+[resonance.md](notes/resonance.md) and [prefix.md](notes/prefix.md) use signed subset sums and cotangent correlations. The latter proposes that an odd-support relation with coefficients in $\{-1,0,1\}$ must survive the removal of a specified number of largest speeds when $M(V)\le1/q$. Check the definition of $n$, the ranges of $k$, and the distinction between a sufficient certificate and an inconclusive test.
+
+[schanuel-lonely-runner.md](notes/schanuel-lonely-runner.md) and [atg-lonely-runner.md](notes/atg-lonely-runner.md) document exploratory arguments. Treat the external transcendence statements as inputs requiring separate verification. The waiting-time condition still contains the original conjecture. The proposed results in A and B do not rely on Schanuel’s conjecture or Arithmetic Tensor Geometry.
+
+## Where the argument stops
+
+The two principal lines of attack impose different conditions. Many short three-speed relations can coexist with many distinct pair sums. No argument here proves that those two features are incompatible with $M(V)<1/q$. In the moment method, taking absolute values of Fourier terms loses their signs. The distinction between tight sets and genuine counterexamples remains essential in any proposed next step.
+
+## Reproducing the checks
+
+From the repository root, use Python 3.10 or newer and run `python -B check.py`. The scripts use the standard library and assertions. Run individual commands without `-O`.
+
+| Command | Scope |
+|---|---|
+| `python -B checks/triples.py` | Counts relations, sweeps all breakpoints for sample shifts, checks cubic expansions and numerical inequalities. |
+| `python -B checks/dilations.py` | Checks ranks, unions of inverse images, and candidate times in the progression cases. |
+| `python -B checks/outliers.py --check` | Checks rational windows, zero and nonzero events, and selected density calculations. |
+| `python -B checks/resonance.py --check` | Compares finite subset-sum expansions and checks a 28-speed example. |
+| `python -B checks/resonance.py --survey` | Compares two criteria on a fixed family of 600 speed sets. |
+| `python -B checks/prefix.py --check` | Checks finite Fourier inequalities, count thresholds and candidate grid times. |
+
+The scripts test local identities and selected finite examples. They do not verify the asymptotic arguments, the external sources, or every calculation in the early exploratory notes. The subset-sum routines can use exponential space on arbitrary input.
+
+## Suggested independent review
+
+> Choose one claim and restate its quantifiers. Trace the lemmas it actually needs. Verify the inequalities at their endpoints and the order in which constants are fixed. Report the first unsupported step by file, section and equation. Give a concrete obstruction or corrected argument where possible. Separate numerical evidence, external dependencies, and deductions that have been proved. If the argument survives, explain exactly which cases remain outside it.
