@@ -18,7 +18,16 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 - In the ordinary integer setting an exact finite test can evaluate all times $t=j/(u+v)$ with $u,v\in V$, allowing $u=v$, and $0\le j\le u+v$. At a maximum the piecewise linear lower envelope changes from a positive to a negative slope. This test can be expensive for large speeds.
 - Use $V=\{1,\dots,q-1\}$ as a control for equality. An argument purporting to prove strict separation for every input must fail on this family.
 
-## Revised uniform bound from endpoint overlaps
+## Uniform bound using three widths
+
+[endpoint-84.md](notes/endpoint-84.md) proposes $M(V)>(1+1/84)/(2n)=85/(168n)$ for $n=q-1\ge2$ and zero initial phases. The first draft used $1/92$. The argument stands on its own. Section 14 compares the two drafts and identifies which checks are finite.
+
+1. Start with (G1)–(G3). Check why the same overlap can be subtracted at all three widths $1,5/6,1/15$ and how the conditional average changes under $p\mid j$. In §5 derive (G7a) in both orientations, then match the five inequalities to the polynomial tests, including $x=1/12$ and the boundary $\lambda=0$ after clearing denominators.
+2. For $n\le170000$, check the coprimality restrictions, the interchange of complementary divisors and the pruning bound in (S3). In §7 check $Y_0=5D$ within each class and $Y_0\ge1/2$ across classes, especially when the valuations at both 2 and 3 change. The resulting lower bound is $0.4225$ and the upper bound is $609357/1445000$.
+3. For §8 check the conditional law defining $C_F$. The coefficient of $L-C$ is $\kappa=2.4r$ for $R\le20$. For larger $R$ the estimate uses a separate $0.009L$ term. Check (P1) when just one orientation crosses the cutoff and verify that subtracting $4.8I_1$ is justified. In (3) subtract the exact rational values before rounding.
+4. For §§9–13 check the normalization in (4), both marginal distributions, the transfer of the deletion estimate in (8a) and the exchange of partners in (9a). Verify the direct sum of matrix blocks, the minimum in the two star blocks and the upper sums for (14). The two upper estimates in §13 must apply to the same retained mass. The normalized maximum is forced above $0.38350$ and below $0.380$.
+
+## Earlier uniform bound from endpoint overlaps
 
 [endpoint-210.md](notes/endpoint-210.md) proposes $M(V)>(1+1/210)/(2n)=211/(420n)$ for $n=q-1\ge2$ and zero initial phases. The first draft of this argument gave a relative improvement of $1/250$. The argument is self-contained. The earlier $1/30000$ proof and its correction are preserved separately.
 
@@ -32,7 +41,7 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 [scale-separation.md](notes/scale-separation.md) writes $V=gS\sqcup T$ with $k=|T|$ and $n=q-1$. Write $v/g=p_v/h_v$ in lowest terms for each $v\in T$. Check how the random lift in (2) separates the roles of the numerator and denominator. The speeds in $T$ need not be the largest.
 
 1. If $n\ge400$, $k\le n/3$ and every $p_v$ is at least nine times the mean of $S$, then $M(V)\le1/n$ would force an odd-support relation on $S$ with coefficients in $\{-1,0,1\}$. Check the interpolation of the Fejér kernels in §2, the small-distance case of (6), and the coefficient norms in (7).
-2. If $S$ is the initial segment through $\lfloor q/2\rfloor$ and $q\ge4$, the explicit numerator threshold in (13) and the following display is $O(q\log q)$. Verify the separate probability laws in (9) and (10) and the rounding when $2h_v/q$ is integral. For arbitrary $S$ of this size, (13a) uses [endpoint.md](notes/endpoint.md). Applying [endpoint-210.md](notes/endpoint-210.md) instead gives the factor 105 in (13b).
+2. If $S$ is the initial segment through $\lfloor q/2\rfloor$ and $q\ge4$, the explicit numerator threshold in (13) and the following display is $O(q\log q)$. Verify the separate probability laws in (9) and (10) and the rounding when $2h_v/q$ is integral. For arbitrary $S$ of this size, (13a) uses [endpoint.md](notes/endpoint.md). Applying [endpoint-210.md](notes/endpoint-210.md) gives the factor 105 in (13b). Applying [endpoint-84.md](notes/endpoint-84.md) gives the factor 42 in (13c).
 3. Section 4 assumes a counterexample with the fewest runners. Check that the strict failure of separation gives a longer interval for the tail cover at the original threshold. The resulting strict inequalities (14) and (15) concern every split with $1\le k<q/2$. They need not apply to tight sets.
 4. Section 5 assumes strict failure and separation for the prefixes of size at least $\lfloor q/2\rfloor$ and less than $n$. It bounds $v_n/v_{\lfloor q/2\rfloor}$ by $(4/3^{3/4})^q\exp(O(q^{3/4}\log q))$. Review the two boundary cases in (18), the component count and the reciprocal sum in §5.2. In §5.3 check which pairs of successive steps can use (20), the grouping from the right and the direction of the midpoint inequality. See (17) and (21) for finite bounds.
 
@@ -128,6 +137,7 @@ From the repository root, use Python 3.10 or newer and run `python -B check.py`.
 
 | Command | Scope |
 |---|---|
+| `python -B checks/endpoint_84.py` | Checks 198 area examples, 5,319 polygons, truncated divisor sums, 256 conditional masks, 935 cutoffs, prime sums, matrix bounds and the first draft's two scalar comparisons. |
 | `python -B checks/endpoint_210.py` | Reproduces the original $1/250$ comparison and checks the $1/210$ constants, including 30 covers at two widths, 2,580 pair tests, divisor counts, prime distributions, both tails and matrix bounds. |
 | `python -B checks/scale_separation.py` | Checks 23,400 lift counts, 14,682 kernel coefficients, 511 subset parity examples and 11,970 integrals. Compares bounds with exact interval unions in 422 examples. Tests 2,148 boundary cases, the grouping of step indices and the midpoint product. |
 | `python -B checks/height_13_4.py` | Checks the affine pieces, 17 breakpoints after averaging over 5, moment bounds and the final inequalities. Also tests 70,158 upper-window incidences and 274,040 lower-window cases. |
