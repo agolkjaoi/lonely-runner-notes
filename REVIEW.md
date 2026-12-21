@@ -38,12 +38,14 @@ would imply $M(V)\ge1/q$. The argument gives no numerical value for $\epsilon$. 
 
 [endpoint.md](notes/endpoint.md) proposes $M(V)>(1+1/30000)/(2n)$ for every set of $n\ge2$ distinct positive integer speeds, with all initial phases zero. This is a revision of a supplied draft with relative improvement $10^{-8}$. It is self-contained and still falls short of $1/(n+1)$. There is no claim of formal verification or priority.
 
+**Correction to §6.** The previous derivation of $z<0.32$ dropped a factor of two after Cauchy–Schwarz. The revised (16a) counts both signs of the valuation difference. Check the maximum at the real cutoff $P=1100$, the bound $\kappa_p^2<1/12$, and the two separate concavity arguments for $F_p(z)$ and $\Psi(y^4)$. The new cutoff $z<0.42$ suffices for the same table after (17). The test $F_{1103}(0.40)>1$ concerns the scalar inequality alone.
+
 The proof assumes the forbidden intervals cover the entire line. The intervals beginning near a right endpoint must then cover the next half-length. A weighted graph on pairs of speeds measures how often such contacts can occur. The two bounds on its weight are incompatible. Suggested checks are as follows.
 
 1. In (2)–(4), rederive the determinant and the floor integral. Multiple positive multiples can lie in the contact window. The auxiliary estimate uses $\max(x,3/4)$, since a bound of $x$ fails already at $N=2,v=5,w=4$. Check that (7) still gives (8).
 2. For (10)–(13), only count valuation differences on sufficiently close pairs. The charge per ordered pair is $0.994$. Verify the independence of the divisibility indicators before conditioning on a bad endpoint, and the loss from the random shift of the logarithmic partition.
 3. In (14)–(18), the objective is maximized over arbitrary vertex subsets on both sides as well as fixed valuations. The vertices use uniform counting measure, while the edge distribution is weighted. Distinguish the one-sided estimate (15) from the restriction to two subsets in (16).
-4. Check the cancellation of $J$ and $K$ in (19)–(20), including rational denominators and the case of a side of size one. The lower bound for the total weight divided by $n^2$ is $1331829/1952500$. The upper bound is strictly below $0.68$.
+4. Check the cancellation of $J$ and $K$ in (19)–(20), including rational denominators and the case of a side of size one. The lower bound for the total weight divided by $n^2$ is $1331829/1952500$. The upper bound is $0.6724$, leaving a gap of $4742/488125$.
 
 ## Supplement to the original review
 
@@ -101,7 +103,7 @@ From the repository root, use Python 3.10 or newer and run `python -B check.py`.
 |---|---|
 | `python -B checks/free_bands.py` | Enumerates fibers of orders 7, 11 and 13, verifies both SAT refutations and reduces the 400 states modulo 12 to four endpoint pairs. |
 | `python -B checks/single_grid.py` | Checks (4) on 22,143 vectors, the multiplier sets and 89,100 shared-factor examples. Enumerates 4,626 assignments and checks 190 residue and breakpoint pairs, the seven positive breakpoints of the two bounds and the product estimate. |
-| `python -B checks/endpoint.py` | Enumerates contacts in 33 actual covers and checks the rational bounds for the exponential moment, prime tail and fraction spacing. |
+| `python -B checks/endpoint.py` | Enumerates contacts in 33 actual covers and checks the exponential moment, the original bound in (16a), the regression at $p=1103$, the prime tail and the gap between the final bounds. |
 | `python -B checks/triples.py` | Counts relations, sweeps all breakpoints for sample shifts, checks cubic expansions and numerical inequalities. |
 | `python -B checks/dilations.py` | Checks ranks, unions of inverse images, and candidate times in the progression cases. |
 | `python -B checks/outliers.py --check` | Checks rational windows, zero and nonzero events, and selected density calculations. |

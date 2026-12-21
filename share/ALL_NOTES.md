@@ -80,12 +80,14 @@ would imply $M(V)\ge1/q$. The argument gives no numerical value for $\epsilon$. 
 
 [endpoint.md](#source-notes-endpoint-md) proposes $M(V)>(1+1/30000)/(2n)$ for every set of $n\ge2$ distinct positive integer speeds, with all initial phases zero. This is a revision of a supplied draft with relative improvement $10^{-8}$. It is self-contained and still falls short of $1/(n+1)$. There is no claim of formal verification or priority.
 
+**Correction to §6.** The previous derivation of $z<0.32$ dropped a factor of two after Cauchy–Schwarz. The revised (16a) counts both signs of the valuation difference. Check the maximum at the real cutoff $P=1100$, the bound $\kappa_p^2<1/12$, and the two separate concavity arguments for $F_p(z)$ and $\Psi(y^4)$. The new cutoff $z<0.42$ suffices for the same table after (17). The test $F_{1103}(0.40)>1$ concerns the scalar inequality alone.
+
 The proof assumes the forbidden intervals cover the entire line. The intervals beginning near a right endpoint must then cover the next half-length. A weighted graph on pairs of speeds measures how often such contacts can occur. The two bounds on its weight are incompatible. Suggested checks are as follows.
 
 1. In (2)–(4), rederive the determinant and the floor integral. Multiple positive multiples can lie in the contact window. The auxiliary estimate uses $\max(x,3/4)$, since a bound of $x$ fails already at $N=2,v=5,w=4$. Check that (7) still gives (8).
 2. For (10)–(13), only count valuation differences on sufficiently close pairs. The charge per ordered pair is $0.994$. Verify the independence of the divisibility indicators before conditioning on a bad endpoint, and the loss from the random shift of the logarithmic partition.
 3. In (14)–(18), the objective is maximized over arbitrary vertex subsets on both sides as well as fixed valuations. The vertices use uniform counting measure, while the edge distribution is weighted. Distinguish the one-sided estimate (15) from the restriction to two subsets in (16).
-4. Check the cancellation of $J$ and $K$ in (19)–(20), including rational denominators and the case of a side of size one. The lower bound for the total weight divided by $n^2$ is $1331829/1952500$. The upper bound is strictly below $0.68$.
+4. Check the cancellation of $J$ and $K$ in (19)–(20), including rational denominators and the case of a side of size one. The lower bound for the total weight divided by $n^2$ is $1331829/1952500$. The upper bound is $0.6724$, leaving a gap of $4742/488125$.
 
 ## Supplement to the original review
 
@@ -143,7 +145,7 @@ From the repository root, use Python 3.10 or newer and run `python -B check.py`.
 |---|---|
 | `python -B checks/free_bands.py` | Enumerates fibers of orders 7, 11 and 13, verifies both SAT refutations and reduces the 400 states modulo 12 to four endpoint pairs. |
 | `python -B checks/single_grid.py` | Checks (4) on 22,143 vectors, the multiplier sets and 89,100 shared-factor examples. Enumerates 4,626 assignments and checks 190 residue and breakpoint pairs, the seven positive breakpoints of the two bounds and the product estimate. |
-| `python -B checks/endpoint.py` | Enumerates contacts in 33 actual covers and checks the rational bounds for the exponential moment, prime tail and fraction spacing. |
+| `python -B checks/endpoint.py` | Enumerates contacts in 33 actual covers and checks the exponential moment, the original bound in (16a), the regression at $p=1103$, the prime tail and the gap between the final bounds. |
 | `python -B checks/triples.py` | Counts relations, sweeps all breakpoints for sample shifts, checks cubic expansions and numerical inequalities. |
 | `python -B checks/dilations.py` | Checks ranks, unions of inverse images, and candidate times in the progression cases. |
 | `python -B checks/outliers.py --check` | Checks rational windows, zero and nonzero events, and selected density calculations. |
@@ -1475,6 +1477,8 @@ python -B checks/single_grid.py
 
 2026年12月21日　提供された原稿「区間の右端と素因数分解を使った Lonely Runner の一様下界」をもとに、接触の計数と算術部分を改めた。元の原稿の定数は $10^{-8}$。以下の式番号はこの改訂版のものである。
 
+**訂正（第6節）。** Claude によるレビューで、旧版の $z<0.32$ を導く途中で係数 2 を落としたとの指摘を受けた。修正版では Cauchy–Schwarz の直後の不等式を保ったまま $z<0.42$ を導く。(17) の後の表、(18) の評価、主張 (A) の定数は変わらない。第8節に旧版の誤りを検出する検算を加えた。
+
 ## 主張と方針
 
 相異なる正整数の集合 $V$、$n=|V|\ge2$、全ての初期位相が0の場合を考える。$\|x\|$ は最近整数までの距離とする。
@@ -1813,11 +1817,26 @@ $$
 \end{aligned}
 $$
 
-各差 $i-j$ ごとに $\sqrt{\alpha_i\beta_j}$ の和は1以下である。$1-\sqrt{1-z}\ge z/2$ から
+各差 $i-j$ ごとに $\sqrt{\alpha_i\beta_j}$ の和は1以下である。差の正負を足すので、右端の第2の平方根の中に係数 2 が付く。対角と合わせると
 
 $$
-z\le\frac{8t^2}{1-r^2+4t^2}<0.32.
+1\le F_p(z):=\sqrt{1-z}+\kappa_p\sqrt{z(2-z)},\qquad
+\kappa_p^2=\frac{2t^2}{1-r^2}=\frac{2\min(1,p/P)}{p^{2\omega}-1}.
+\tag{16a}
 $$
+
+ここで $1-\sqrt{1-z}\ge z/2$ と緩めると、$z>0$ に対して $z/4\le2t^2(2-z)/(1-r^2)$、従って $z\le16t^2/(1-r^2+8t^2)$ までしか得られない。旧版はこの段階で分子の 16 と分母の 8 をそれぞれ 8 と 4 にしていた。
+
+そこで (16a) を直接使う。実数 $x\ge61$ に対し $x/(x^{2\omega}-1)$ の導関数の符号は $(1-2\omega)x^{2\omega}-1$ の符号で、$x^{-2\omega}<0.39^2<1-2\omega$ より正である。$x\ge P$ では $1/(x^{2\omega}-1)$ は減少する。従って実数に拡張した係数の最大は $P=1100$ にあり、$P^{-\omega}<1/5$ より
+
+$$
+\kappa_p^2\le\frac{2}{P^{2\omega}-1}<\frac1{12},\qquad
+F_p(0.42)<\sqrt{0.58}+\sqrt{0.42\cdot1.58/12}
+<0.762+0.236<1 .
+\tag{16b}
+$$
+
+$F_p$ は $[0,1]$ 上で凹である。第2項は非負の凹関数 $z(2-z)$ に単調増加な凹関数の平方根を合成したものである。$F_p(0)=1$ なので、もし $z\ge0.42$ で $F_p(z)\ge1$ なら $0$ と $z$ の間で $F_p(0.42)\ge1$ となり矛盾する。従って **$z<0.42$** を得る。
 
 $A=1-\alpha_k$、$B=1-\beta_k$ とすると相加相乗平均から $A+B\le2z$。片側だけが $k$ から外れる質量は (15) と Hölder の不等式により
 
@@ -1846,7 +1865,7 @@ $$
 | 0.16 | 0.0055 | 24 |
 | 0.125 | 0.002 | 21 |
 
-実際 $\Psi$ は $y=z^{1/4}$ の関数として $1.5y-y^5/2-y^3$ であり凹である。各行で $\Psi(z_0),\Psi(0.32)>2.4T$ を確認すると、(17) により $z<z_0$ が分かる。再度 (17) に入れ、
+実際 $\Psi$ は $y=z^{1/4}$ の関数として $1.5y-y^5/2-y^3$ であり凹である。各行で $\Psi(z_0)>2.4T$ および $\Psi(0.42)>0.51>2.4T$ を確認すると、(17) により $z<z_0$ が分かる。再度 (17) に入れ、
 
 $$
 \left(\frac{2.4}{1.5-z_0/2-\sqrt{z_0}}\right)^6<C
@@ -1927,10 +1946,17 @@ $\min(a,b)\le31$ なら $\rho=0$、それ以外なら (18) を使えるので
 
 $$
 \frac{f_n(a)f_n(b)}{1-\rho}
-\le\max\left(0.82^2,\frac{0.47^2}{0.34}\right)<0.68.
+<\max\left(0.82^2,\frac{0.47^2}{0.34}\right)=0.6724<0.68.
 $$
 
-$2u=3/2$、$\sum_U|U|=n$ より $\sum_U|U|^{2u}\le n^{2u}$。従って (20) を区間ごとに足すと $\sum_U E_U<0.68n^2$ となり、(13) と矛盾する。これで (A) を得る。$\square$
+$2u=3/2$、$\sum_U|U|=n$ より $\sum_U|U|^{2u}\le n^{2u}$。従って (20) を区間ごとに足すと $\sum_U E_U<0.6724n^2$ となる。(13) の下界とこの上界の差を $n^2$ で割ると
+
+$$
+\frac{1331829}{1952500}-\frac{6724}{10000}
+=\frac{4742}{488125}>0 .
+$$
+
+両評価は矛盾し、(A) を得る。$\square$
 
 ## 8. 定数の確認と再現手順
 
@@ -1942,7 +1968,8 @@ python -B checks/endpoint.py
 
 - (1)–(3a) の検査では $3\le m\le13$、$N=(m+1)/2$ として $\{g,2g,\ldots,mg\}$ に速度を追加した33例を使う。元の $m$ 人だけで全時刻を覆うので、右隣の被覆が実際に起きる。$N$ はこの検査用の値で、(A) の反例を仮定した値とは区別する。区間を有理数で直接列挙し、条件付きの計数を含めて1,108行、相手ごとの評価を11,503件、条件付きで寄与が0となる場合を1,366件確認する。
 - (11) では $\sqrt{p/1100}$ を $10^{-12}$ 刻みで下に丸め、$\gamma_p$ の上界を使う。$0\le x\le4$ の $\exp(x)$ は24次までの和に、25次項を $1-4/26$ で割った値を加えて上から抑えた。$\exp(10)>15000$ は20次までの和で足りる。
-- (17) の比較では平方根を上に丸めて正の因子の下界を取り、4乗して比べる。(21) の有理数乗も整数のべき乗を比較して外側に丸める。
+- (16a) の差の正負を両方数え、(16b) の単調性に使う定数と $F_p(0.42)$ の上界を有理数で検査する。逆に $p=1103$ では平方根を下に丸めても $F_{1103}(0.40)>1$ となる。これは (16a) 単独から旧版の $z<0.32$ を導けないことを確かめる例である。実際の付値分布が $z=0.40$ を実現するとは主張しない。
+- (17) の比較では平方根を上に丸めて正の因子の下界を取り、4乗して比べる。右端は (16b) と同じ $0.42$ を使う。(21) の有理数乗も整数のべき乗を比較して外側に丸める。
 - (18) は $X=10^6$ までの素数をふるいで列挙し、$p^{-69/50}$ を $10^{-12}$ 刻みで上に丸める。$D_p^6=\min(p,1100)^3/1100^3$（$p\ge61$）を掛け、$t^6$ の上界を各境界の6乗と比較して $C_p$ を選ぶ。境界を上にまたいでも大きい係数を使うため安全である。有限部分の上界は $0.60$ 未満となる。
 - $p>X$ では $t<1/8$ なので $C_p=21$。$Q=30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$ とし、素数を $Q$ と互いに素な整数で上から数える。$d\mid Q$ ごとに $X$ を超え $y$ 以下の $d$ の倍数の個数と $(y-X)/d$ の差は絶対値で1未満。従って包除原理により、$Q$ と互いに素な整数の個数は $(\varphi(Q)/Q)(y-X)+64$ 以下。$\varphi(Q)/Q=5760/30030<0.192$ であり、部分積分により
 
@@ -5193,24 +5220,59 @@ def check_contact_cost(primes):
     credit = F(994, 1000)
     require(1-D/2 >= credit, "loss on short pairs")
     loss = 8*32*C + 2*(72*19*C + 50*16*2*C)/credit + 36*C*(1+D)/D
-    require(1-loss == F(1331829, 1952500) > F(68, 100), "lower bound")
+    require(1-loss == F(1331829, 1952500) > F(682, 1000), "lower bound")
     print("Prime mass < 72, log moment < 6, graph density >=", 1-loss)
+    return 1-loss
 
 
 def check_concentration():
     r, t = F(39, 100), F(1, 5)
-    require(61**23 * r**100 > 1 and P**23 * t**100 > 1, "prime powers")
-    require(8*t*t/(1-r*r+4*t*t) < F(32, 100), "coarse z bound")
+    require(61**W.numerator * r**W.denominator > 1 and
+            P**W.numerator * t**W.denominator > 1, "prime powers")
+
+    # (16a). For each sign of i-j, sum t^2 * r^(2*(|i-j|-1)).
+    def kappa_squared(r2, d2):
+        per_sign = d2*r2/(1-r2)
+        return sum(per_sign for _ in (-1, 1))
+
+    def rhs_terms(z, k2):
+        # The squared terms in the original Cauchy-Schwarz inequality.
+        return 1-z, (1-(1-z)**2)*k2
+
+    # On [61,P], x/(x^(2W)-1) increases since x^(-2W) < 1-2W.
+    # For x >= P the numerator of kappa^2 is constant, so use x=P.
+    require(0 < W and r*r < 1-2*W, "sign of derivative up to P")
+    k2_max = kappa_squared(t*t, 1)
+    require(k2_max == F(1, 12), "two signs in the geometric sum")
+    cut = F(42, 100)
+    a, b = rhs_terms(cut, k2_max)
+    hi1, hi2 = F(762, 1000), F(236, 1000)
+    require(a < hi1**2 and b < hi2**2 and hi1+hi2 < 1,
+            "original Cauchy-Schwarz bound at z=0.42")
+
+    # Regression: (16a) alone permits z=0.40 for p=1103.
+    # Bound r from below and round both square roots down.
+    p, r_lo = 1103, F(199, 1000)
+    require(p in primes_through(p) and p >= P and
+            p**W.numerator * r_lo**W.denominator < 1, "1103 lower bound")
+    witness = F(2, 5)
+    terms = rhs_terms(witness, kappa_squared(r_lo**2, 1))
+    lo = sum(F(isqrt(x.numerator*SCALE**2//x.denominator), SCALE) for x in terms)
+    require(lo > 1 and F(32, 100) < witness < cut, "regression for old cutoff")
+    print("Cauchy-Schwarz: F_p(0.42) < 0.998 and F_1103(0.40) > 1")
+
     require(2/(1-r**4) < F(6, 5)**4, "Holder coefficient")
     for cap, z0, factor in [(t, F(16, 1000), 30),
                             (F(16, 100), F(55, 10000), 24),
                             (F(1, 8), F(2, 1000), 21)]:
-        for z in (z0, F(32, 100)):
+        for z in (z0, cut):
             lower = F(3, 2)-z/2-power_upper(z, 1, 2)
             require(lower > 0 and z*lower**4 > (F(12, 5)*cap)**4,
                     "concavity endpoint")
             if z == z0:
                 require((F(12, 5)/lower)**6 < factor, "deviation coefficient")
+            else:
+                require(z*lower**4 > F(51, 100)**4, "Psi at the corrected cutoff")
     print("Prime concentration and all three deviation coefficients verified")
 
 
@@ -5244,7 +5306,7 @@ def check_tail(primes):
     print("Primes through", LIMIT, ":", len(primes), "finite < 0.60, tail < 0.056")
 
 
-def check_packing():
+def check_packing(lower_bound):
     a = power_upper(N0, -1, 50)
     b = power_upper(D, 23, 100)/(1-W)
 
@@ -5260,17 +5322,20 @@ def check_packing():
     require(all(bound(s) < small for s in (1, 2, 3, N0)), "all side sizes")
     require(all(bound(s) < big for s in (32, N0)), "large side sizes")
     require(2*F(16, 1000)*31 < 1, "no deviations on a small side")
-    require(max(small**2, big**2/F(34, 100)) < F(68, 100), "contradiction")
-    print("Packing bounds < 0.82 and < 0.47, graph density < 0.68")
+    upper = max(small**2, big**2/F(34, 100))
+    require(upper == F(6724, 10000) < F(68, 100), "packing upper bound")
+    require(lower_bound-upper == F(4742, 488125) > 0, "final separation")
+    print("Packing bounds < 0.82 and < 0.47, graph density < 0.6724")
+    print("Gap between certified bounds:", lower_bound-upper)
 
 
 if __name__ == "__main__":
     check_geometry()
     primes = primes_through(LIMIT)
-    check_contact_cost(primes)
+    lower_bound = check_contact_cost(primes)
     check_concentration()
     check_tail(primes)
-    check_packing()
+    check_packing(lower_bound)
 ~~~
 
 ---
