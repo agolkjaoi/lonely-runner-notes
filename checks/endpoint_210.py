@@ -1,4 +1,4 @@
-"""Finite certificates for notes/endpoint-210.md, including the supplied 1/250 controls.
+"""Finite certificates for notes/endpoint-210.md, including checks for the first draft (1/250).
 
 All decisions use integer or rational arithmetic. Decimals in output are for display.
 The continuous reductions, extremization and counting arguments need separate review.
@@ -358,7 +358,7 @@ def matrices():
 
 
 def source_controls(pr):
-    # Reproduce the numbers in the 1/250 manuscript with its own parameters.
+    # Reproduce the first draft's bounds using its 1/250 parameters.
     gamma, lam = polynomial_cost(pr, 250, 90, True)
     lower = 1-(50+2*(3+gamma+lam))/250
     finite = finite_deletions(pr, F(7, 50))

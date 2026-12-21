@@ -1,6 +1,6 @@
 # Lonely Runner research notes · Independent review guide
 
-**Status as of 2026-12-21** — These AI-assisted drafts contain proposed partial results and finite checks. The general conjecture is unresolved in these notes. The arguments have not undergone independent peer review or formal verification. No priority claim is made.
+**Status as of 2026-12-21** — These are my research notes on the Lonely Runner conjecture. I use AI to develop and check the arguments. The general conjecture is unresolved in these notes. The arguments have not undergone independent peer review or formal verification. No priority claim is made.
 
 The detailed notes are in Japanese. This guide states the claims in English, distinguishes their dependencies, and identifies places where a proof review could be most useful. The section and equation numbers below refer to the individual source files.
 
@@ -20,7 +20,7 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 
 ## Revised uniform bound from endpoint overlaps
 
-[endpoint-210.md](notes/endpoint-210.md) proposes $M(V)>(1+1/210)/(2n)=211/(420n)$ for $n=q-1\ge2$ and zero initial phases. This strengthens the supplied $1/250$ draft. The argument is self-contained. The earlier $1/30000$ proof and its correction are preserved separately.
+[endpoint-210.md](notes/endpoint-210.md) proposes $M(V)>(1+1/210)/(2n)=211/(420n)$ for $n=q-1\ge2$ and zero initial phases. The first draft of this argument gave a relative improvement of $1/250$. The argument is self-contained. The earlier $1/30000$ proof and its correction are preserved separately.
 
 1. In (G1)–(G3), retain the crossing interval with the furthest right endpoint and subtract the overlap once. Check the two widths, the cases in (G5), and the reciprocal orientation in §5. For (G8), the prime 2 may still contribute at full width. Check the two one-term bounds before summing over rows.
 2. In §6, derive the cancellation factor $ab$ and the interval of incomparable divisors. Check the symmetric chain decomposition and how repeated prime factors limit the number of choices to 6, 20 or 26. In §7 the mismatch penalty contains $W$. Check the tail integral, the lower bound in (1) and the allocation of cross-class losses outside the largest class. These steps would force $n>170000$.
@@ -58,12 +58,12 @@ would imply $M(V)\ge1/q$. The argument gives no numerical value for $\epsilon$. 
 
 1. [free-bands.md](notes/free-bands.md) supplies the stability argument. After discarding $o(q)$ speeds above $4q$, a denominator is free if none of its positive multiples remains. Under $D_q(V)\to0$ and the positive proportion hypothesis (C), the proposed conclusion is proximity within $o(q)$ replacements to some $k\{1,\ldots,q-1\}$ for $1\le k\le4$. Fix the sieve and band width before taking the limit in $q$. Check the uniform lower bound (2), the energy argument in (3)–(4), the one-sided derivative (8), and the translation of (9), (12), (13), (16) into clauses. The two SAT refutations have separate unit-propagation checks. The logical translation still requires mathematical review.
 2. In [single-grid.md](notes/single-grid.md) §3, the **first** denominator uses $M(V)\le1/q$ to cover every perturbed grid point. Later denominators only require $D_q\to0$. Check (6) at both scales, the uniform second moment (8), and (9) when the multiplier is a nonunit. For $d/q\to1$ also check the direction of the shift in (Q8) and the contradiction in §6.5. Passing from stability to separation uses Proposition A of [outliers.md](notes/outliers.md). The measure bound (11) is independent of that proposition.
-3. Section 8 has a separate claim. If $D_q(V)\to0$ and only $o(q)$ speeds exceed $3q$, let $L_0$ count the missing integers through $\lfloor q/2\rfloor$. The proposed bound on speeds at least $q$ coprime to 30 is $6L_0+o(q)$. The supplied draft had coefficient $2184/59$. Check the extra length $(x-1/2)/20$ for type II, the two cases modulo 5, and the averaging over all integers in (10a). The deduction of stability when $L_0=o(q)$ also uses the band argument.
+3. Section 8 has a separate claim. If $D_q(V)\to0$ and only $o(q)$ speeds exceed $3q$, let $L_0$ count the missing integers through $\lfloor q/2\rfloor$. The proposed bound on speeds at least $q$ coprime to 30 is $6L_0+o(q)$. The first draft used the coefficient $2184/59$. Check the extra length $(x-1/2)/20$ for type II, the two cases modulo 5, and the averaging over all integers in (10a). The deduction of stability when $L_0=o(q)$ also uses the band argument.
 4. Section 7 exhibits an obstruction to discarding arbitrary exceptions on a single grid after rescaling. Under the distance assumption of §10.1, §10.2 extends the prime count to families of composite denominators. Check the lower bound (15), the order of summation leading to (16) and the maximum multiplicity $R$ of a shared prime. The prime-sized estimate (14) additionally needs a power lower bound on every prime factor.
 
 ## Earlier uniform lower bound from interval endpoints
 
-[endpoint.md](notes/endpoint.md) proposes $M(V)>(1+1/30000)/(2n)$ for every set of $n\ge2$ distinct positive integer speeds, with all initial phases zero. This is a revision of a supplied draft with relative improvement $10^{-8}$. It is self-contained and still falls short of $1/(n+1)$. There is no claim of formal verification or priority.
+[endpoint.md](notes/endpoint.md) proposes $M(V)>(1+1/30000)/(2n)$ for every set of $n\ge2$ distinct positive integer speeds, with all initial phases zero. The first draft of this note used a relative improvement of $10^{-8}$. It is self-contained and still falls short of $1/(n+1)$. There is no claim of formal verification or priority.
 
 **Correction to §6.** The previous derivation of $z<0.32$ dropped a factor of two after Cauchy–Schwarz. The revised (16a) counts both signs of the valuation difference. Check the maximum at the real cutoff $P=1100$, the bound $\kappa_p^2<1/12$, and the two separate concavity arguments for $F_p(z)$ and $\Psi(y^4)$. The new cutoff $z<0.42$ suffices for the same table after (17). The test $F_{1103}(0.40)>1$ concerns the scalar inequality alone.
 
@@ -74,7 +74,7 @@ The proof assumes the forbidden intervals cover the entire line. The intervals b
 3. In (14)–(18), the objective is maximized over arbitrary vertex subsets on both sides as well as fixed valuations. The vertices use uniform counting measure, while the edge distribution is weighted. Distinguish the one-sided estimate (15) from the restriction to two subsets in (16).
 4. Check the cancellation of $J$ and $K$ in (19)–(20), including rational denominators and the case of a side of size one. The lower bound for the total weight divided by $n^2$ is $1331829/1952500$. The upper bound is $0.6724$, leaving a gap of $4742/488125$.
 
-## Supplement to the original review
+## Three additions to the first public version
 
 The [supplement](notes/supplement.md) revisits the first public version (112a171). Its three parts can be reviewed separately. All phases are zero and $n=q-1$.
 
