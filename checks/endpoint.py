@@ -143,24 +143,59 @@ def check_contact_cost(primes):
     credit = F(994, 1000)
     require(1-D/2 >= credit, "loss on short pairs")
     loss = 8*32*C + 2*(72*19*C + 50*16*2*C)/credit + 36*C*(1+D)/D
-    require(1-loss == F(1331829, 1952500) > F(68, 100), "lower bound")
+    require(1-loss == F(1331829, 1952500) > F(682, 1000), "lower bound")
     print("Prime mass < 72, log moment < 6, graph density >=", 1-loss)
+    return 1-loss
 
 
 def check_concentration():
     r, t = F(39, 100), F(1, 5)
-    require(61**23 * r**100 > 1 and P**23 * t**100 > 1, "prime powers")
-    require(8*t*t/(1-r*r+4*t*t) < F(32, 100), "coarse z bound")
+    require(61**W.numerator * r**W.denominator > 1 and
+            P**W.numerator * t**W.denominator > 1, "prime powers")
+
+    # (16a). For each sign of i-j, sum t^2 * r^(2*(|i-j|-1)).
+    def kappa_squared(r2, d2):
+        per_sign = d2*r2/(1-r2)
+        return sum(per_sign for _ in (-1, 1))
+
+    def rhs_terms(z, k2):
+        # The squared terms in the original Cauchy-Schwarz inequality.
+        return 1-z, (1-(1-z)**2)*k2
+
+    # On [61,P], x/(x^(2W)-1) increases since x^(-2W) < 1-2W.
+    # For x >= P the numerator of kappa^2 is constant, so use x=P.
+    require(0 < W and r*r < 1-2*W, "sign of derivative up to P")
+    k2_max = kappa_squared(t*t, 1)
+    require(k2_max == F(1, 12), "two signs in the geometric sum")
+    cut = F(42, 100)
+    a, b = rhs_terms(cut, k2_max)
+    hi1, hi2 = F(762, 1000), F(236, 1000)
+    require(a < hi1**2 and b < hi2**2 and hi1+hi2 < 1,
+            "original Cauchy-Schwarz bound at z=0.42")
+
+    # Regression: (16a) alone permits z=0.40 for p=1103.
+    # Bound r from below and round both square roots down.
+    p, r_lo = 1103, F(199, 1000)
+    require(p in primes_through(p) and p >= P and
+            p**W.numerator * r_lo**W.denominator < 1, "1103 lower bound")
+    witness = F(2, 5)
+    terms = rhs_terms(witness, kappa_squared(r_lo**2, 1))
+    lo = sum(F(isqrt(x.numerator*SCALE**2//x.denominator), SCALE) for x in terms)
+    require(lo > 1 and F(32, 100) < witness < cut, "regression for old cutoff")
+    print("Cauchy-Schwarz: F_p(0.42) < 0.998 and F_1103(0.40) > 1")
+
     require(2/(1-r**4) < F(6, 5)**4, "Holder coefficient")
     for cap, z0, factor in [(t, F(16, 1000), 30),
                             (F(16, 100), F(55, 10000), 24),
                             (F(1, 8), F(2, 1000), 21)]:
-        for z in (z0, F(32, 100)):
+        for z in (z0, cut):
             lower = F(3, 2)-z/2-power_upper(z, 1, 2)
             require(lower > 0 and z*lower**4 > (F(12, 5)*cap)**4,
                     "concavity endpoint")
             if z == z0:
                 require((F(12, 5)/lower)**6 < factor, "deviation coefficient")
+            else:
+                require(z*lower**4 > F(51, 100)**4, "Psi at the corrected cutoff")
     print("Prime concentration and all three deviation coefficients verified")
 
 
@@ -194,7 +229,7 @@ def check_tail(primes):
     print("Primes through", LIMIT, ":", len(primes), "finite < 0.60, tail < 0.056")
 
 
-def check_packing():
+def check_packing(lower_bound):
     a = power_upper(N0, -1, 50)
     b = power_upper(D, 23, 100)/(1-W)
 
@@ -210,14 +245,17 @@ def check_packing():
     require(all(bound(s) < small for s in (1, 2, 3, N0)), "all side sizes")
     require(all(bound(s) < big for s in (32, N0)), "large side sizes")
     require(2*F(16, 1000)*31 < 1, "no deviations on a small side")
-    require(max(small**2, big**2/F(34, 100)) < F(68, 100), "contradiction")
-    print("Packing bounds < 0.82 and < 0.47, graph density < 0.68")
+    upper = max(small**2, big**2/F(34, 100))
+    require(upper == F(6724, 10000) < F(68, 100), "packing upper bound")
+    require(lower_bound-upper == F(4742, 488125) > 0, "final separation")
+    print("Packing bounds < 0.82 and < 0.47, graph density < 0.6724")
+    print("Gap between certified bounds:", lower_bound-upper)
 
 
 if __name__ == "__main__":
     check_geometry()
     primes = primes_through(LIMIT)
-    check_contact_cost(primes)
+    lower_bound = check_contact_cost(primes)
     check_concentration()
     check_tail(primes)
-    check_packing()
+    check_packing(lower_bound)
