@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent
 SUITE = (
     ("free_bands.py",),
     ("single_grid.py",),
+    ("height_13_4.py",),
+    ("scale_separation.py",),
     ("endpoint.py",),
     ("triples.py",),
     ("dilations.py",),
