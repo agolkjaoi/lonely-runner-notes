@@ -6,6 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SUITE = (
+    ("endpoint_84.py",),
     ("endpoint_210.py",),
     ("free_bands.py",),
     ("single_grid.py",),
