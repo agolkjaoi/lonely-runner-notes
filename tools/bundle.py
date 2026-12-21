@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "share" / "ALL_NOTES.md"
 SOURCES = (
     "REVIEW.md",
+    "notes/free-bands.md",
+    "notes/single-grid.md",
     "notes/endpoint.md",
     "notes/supplement.md",
     "notes/triples.md",
@@ -21,6 +23,8 @@ SOURCES = (
     "notes/prefix.md",
     "notes/schanuel-lonely-runner.md",
     "notes/atg-lonely-runner.md",
+    "checks/free_bands.py",
+    "checks/single_grid.py",
     "checks/endpoint.py",
     "checks/triples.py",
     "checks/dilations.py",

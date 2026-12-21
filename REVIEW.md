@@ -18,6 +18,22 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 - In the ordinary integer setting an exact finite test can evaluate all times $t=j/(u+v)$ with $u,v\in V$, allowing $u=v$, and $0\le j\le u+v$. At a maximum the piecewise linear lower envelope changes from a positive to a negative slope. This test can be expensive for large speeds.
 - Use $V=\{1,\dots,q-1\}$ as a control for equality. An argument purporting to prove strict separation for every input must fail on this family.
 
+## Stability from one denominator near $q$ or $2q$
+
+[single-grid.md](notes/single-grid.md) proposes the following sufficient condition. For some absolute $\epsilon>0$ and all sufficiently large $q$, suppose at most $\epsilon q$ speeds exceed $4q$. One integer $d$ satisfying
+
+$$
+\min(|d/q-1|,|d/q-2|)<\epsilon,\qquad
+\varphi(d)/d>1-\epsilon,\qquad d,2d,3d\notin V
+$$
+
+would imply $M(V)\ge1/q$. The argument gives no numerical value for $\epsilon$. A counterexample without such a denominator is outside this test.
+
+1. [free-bands.md](notes/free-bands.md) supplies the stability argument. After discarding $o(q)$ speeds above $4q$, a denominator is free if none of its positive multiples remains. Under $D_q(V)\to0$ and the positive proportion hypothesis (C), the proposed conclusion is proximity within $o(q)$ replacements to some $k\{1,\ldots,q-1\}$ for $1\le k\le4$. Fix the sieve and band width before taking the limit in $q$. Check the uniform lower bound (2), the energy argument in (3)–(4), the one-sided derivative (8), and the translation of (9), (12), (13), (16) into clauses. The two SAT refutations have separate unit-propagation checks. The logical translation still requires mathematical review.
+2. In [single-grid.md](notes/single-grid.md) §3, the **first** denominator uses $M(V)\le1/q$ to cover every perturbed grid point. Later denominators only require $D_q\to0$. Check (6) at both scales, the uniform second moment (8), and (9) when the multiplier is a nonunit. For $d/q\to1$ also check the direction of the shift in (Q8) and the contradiction in §6.5. Passing from stability to separation uses Proposition A of [outliers.md](notes/outliers.md). The measure bound (11) is independent of that proposition.
+3. Section 8 has a separate claim. If $D_q(V)\to0$ and only $o(q)$ speeds exceed $3q$, let $L_0$ count the missing integers through $\lfloor q/2\rfloor$. The proposed bound on speeds at least $q$ coprime to 30 is $6L_0+o(q)$. The supplied draft had coefficient $2184/59$. Check the extra length $(x-1/2)/20$ for type II, the two cases modulo 5, and the averaging over all integers in (10a). The deduction of stability when $L_0=o(q)$ also uses the band argument.
+4. Section 7 exhibits an obstruction to discarding arbitrary exceptions on a single grid after rescaling. Under the distance assumption of §10.1, §10.2 extends the prime count to families of composite denominators. Check the lower bound (15), the order of summation leading to (16) and the maximum multiplicity $R$ of a shared prime. The prime-sized estimate (14) additionally needs a power lower bound on every prime factor.
+
 ## Uniform lower bound from interval endpoints
 
 [endpoint.md](notes/endpoint.md) proposes $M(V)>(1+1/30000)/(2n)$ for every set of $n\ge2$ distinct positive integer speeds, with all initial phases zero. This is a revision of a supplied draft with relative improvement $10^{-8}$. It is self-contained and still falls short of $1/(n+1)$. There is no claim of formal verification or priority.
@@ -83,6 +99,8 @@ From the repository root, use Python 3.10 or newer and run `python -B check.py`.
 
 | Command | Scope |
 |---|---|
+| `python -B checks/free_bands.py` | Enumerates fibers of orders 7, 11 and 13, verifies both SAT refutations and reduces the 400 states modulo 12 to four endpoint pairs. |
+| `python -B checks/single_grid.py` | Checks (4) on 22,143 vectors, the multiplier sets and 89,100 shared-factor examples. Enumerates 4,626 assignments and checks 190 residue and breakpoint pairs, the seven positive breakpoints of the two bounds and the product estimate. |
 | `python -B checks/endpoint.py` | Enumerates contacts in 33 actual covers and checks the rational bounds for the exponential moment, prime tail and fraction spacing. |
 | `python -B checks/triples.py` | Counts relations, sweeps all breakpoints for sample shifts, checks cubic expansions and numerical inequalities. |
 | `python -B checks/dilations.py` | Checks ranks, unions of inverse images, and candidate times in the progression cases. |
