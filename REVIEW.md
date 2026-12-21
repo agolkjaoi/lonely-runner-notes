@@ -18,6 +18,15 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 - In the ordinary integer setting an exact finite test can evaluate all times $t=j/(u+v)$ with $u,v\in V$, allowing $u=v$, and $0\le j\le u+v$. At a maximum the piecewise linear lower envelope changes from a positive to a negative slope. This test can be expensive for large speeds.
 - Use $V=\{1,\dots,q-1\}$ as a control for equality. An argument purporting to prove strict separation for every input must fail on this family.
 
+## Uniform bound using exchanges among three edges
+
+[endpoint-81.md](notes/endpoint-81.md) proposes (A81), $M(V)>(1+1/81)/(2n)=41/(81n)$ for $n=q-1\ge2$ with zero initial phases. The proof uses parts of [endpoint-84.md](notes/endpoint-84.md). Its opening table lists the dependencies. To review the exchange argument on its own, start with (E3)–(E4) and §5.
+
+1. In §§1–2 check which geometric inequalities are used with the new coefficients for $n\le170000$. For larger $n$, check both orientations of (P1) and the bound on $\mathbb E[W I_{<7}]$. The old grouping estimate alone is insufficient because $0.361\cdot0.74<0.27$.
+2. In §§3–4 vary both marginals at the maximizer. Check the correlation bound $1/5$ in (E4), the degree-39 polynomial for (E5) and the reduction from two unequal tail masses in (E6) to one variable in (E7).
+3. In §5 check the two-step path obstruction, the weighted triangle count and the rectangle around each retained edge. Verify when the lower estimate for (E10) is increasing in both variables. A failed exchange between retained edges is counted twice in the integral of $u_k$. Section 5.4 gives an abstract example attaining the triangle bound under the product constraints alone.
+4. In §§6–7 check the prime tail for the first two bands where $8\omega<1$. Keep the factor $N/n=81/82$ for small coordinates. When both coordinates exceed 7, compare the bounds at $r=25/56$. The triangle restriction alone gives about $0.363533$, and (E8) lowers this to about $0.356622$. The contradiction requires an upper bound below $0.361$ in every case.
+
 ## Uniform bound using three widths
 
 [endpoint-84.md](notes/endpoint-84.md) proposes $M(V)>(1+1/84)/(2n)=85/(168n)$ for $n=q-1\ge2$ and zero initial phases. The first draft used $1/92$. The argument stands on its own. Section 14 compares the two drafts and identifies which checks are finite.
@@ -41,7 +50,7 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 [scale-separation.md](notes/scale-separation.md) writes $V=gS\sqcup T$ with $k=|T|$ and $n=q-1$. Write $v/g=p_v/h_v$ in lowest terms for each $v\in T$. Check how the random lift in (2) separates the roles of the numerator and denominator. The speeds in $T$ need not be the largest.
 
 1. If $n\ge400$, $k\le n/3$ and every $p_v$ is at least nine times the mean of $S$, then $M(V)\le1/n$ would force an odd-support relation on $S$ with coefficients in $\{-1,0,1\}$. Check the interpolation of the Fejér kernels in §2, the small-distance case of (6), and the coefficient norms in (7).
-2. If $S$ is the initial segment through $\lfloor q/2\rfloor$ and $q\ge4$, the explicit numerator threshold in (13) and the following display is $O(q\log q)$. Verify the separate probability laws in (9) and (10) and the rounding when $2h_v/q$ is integral. For arbitrary $S$ of this size, (13a) uses [endpoint.md](notes/endpoint.md). Applying [endpoint-210.md](notes/endpoint-210.md) gives the factor 105 in (13b). Applying [endpoint-84.md](notes/endpoint-84.md) gives the factor 42 in (13c).
+2. If $S$ is the initial segment through $\lfloor q/2\rfloor$ and $q\ge4$, the explicit numerator threshold in (13) and the following display is $O(q\log q)$. Verify the separate probability laws in (9) and (10) and the rounding when $2h_v/q$ is integral. For arbitrary $S$ of this size, (13a) uses [endpoint.md](notes/endpoint.md). Applying [endpoint-210.md](notes/endpoint-210.md) gives the factor 105 in (13b). Applying [endpoint-84.md](notes/endpoint-84.md) gives the factor 42 in (13c). Assuming (A81) from [endpoint-81.md](notes/endpoint-81.md) gives the factor $81/2$ in (13d).
 3. Section 4 assumes a counterexample with the fewest runners. Check that the strict failure of separation gives a longer interval for the tail cover at the original threshold. The resulting strict inequalities (14) and (15) concern every split with $1\le k<q/2$. They need not apply to tight sets.
 4. Section 5 assumes strict failure and separation for the prefixes of size at least $\lfloor q/2\rfloor$ and less than $n$. It bounds $v_n/v_{\lfloor q/2\rfloor}$ by $(4/3^{3/4})^q\exp(O(q^{3/4}\log q))$. Review the two boundary cases in (18), the component count and the reciprocal sum in §5.2. In §5.3 check which pairs of successive steps can use (20), the grouping from the right and the direction of the midpoint inequality. See (17) and (21) for finite bounds.
 
@@ -137,6 +146,7 @@ From the repository root, use Python 3.10 or newer and run `python -B check.py`.
 
 | Command | Scope |
 |---|---|
+| `python -B checks/endpoint_81.py` | Checks the revised geometry, the polynomial in (E5), exchange bounds, prime sums and matrices in nine bands. For (A81), run the next script as well. |
 | `python -B checks/endpoint_84.py` | Checks 198 area examples, 5,319 polygons, truncated divisor sums, 256 conditional masks, 935 cutoffs, prime sums, matrix bounds and the first draft's two scalar comparisons. |
 | `python -B checks/endpoint_210.py` | Reproduces the original $1/250$ comparison and checks the $1/210$ constants, including 30 covers at two widths, 2,580 pair tests, divisor counts, prime distributions, both tails and matrix bounds. |
 | `python -B checks/scale_separation.py` | Checks 23,400 lift counts, 14,682 kernel coefficients, 511 subset parity examples and 11,970 integrals. Compares bounds with exact interval unions in 422 examples. Tests 2,148 boundary cases, the grouping of step indices and the midpoint product. |

@@ -103,7 +103,8 @@ ORDERS = tuple(tuple(permutations(ids))
                for ids in combinations_with_replacement(range(3),3))
 
 
-def whole_cert():
+def whole_cert(*, weights=(1000,420,85,301), scale=400, check_far=True):
+    """weights are scale/2 times the coefficients of I_1, I_5/6, I_1/15, d."""
     poly = tuple((F(x),F(y)) for x,y in [(F(1,12),0),(2,0),(2,1),(F(1,12),1)])
     cells = [(poly, (zero,)*6)]
     for j in range(1,25):
@@ -119,8 +120,10 @@ def whole_cert():
                     nxt.append((part, terms[:i]+(add(terms[i],g),)+terms[i+1:]))
             cells = nxt
 
-    # Use integer coefficients for 400*lambda*5D and the two subtractions.
-    head = add(mul(3010,one), mul(602,D))
+    # Use integer coefficients for scale*lambda*5D and the subtractions.
+    w1,w2,w3,wd = weights
+    check(scale > 0 and scale % 2 == 0)
+    head = add(mul(2*(w1+w2+w3),one), mul(2*wd,D))
     visible_x = sub(mul(5,X),mul(4,one))
     visible_l = sub(mul(5,L),mul(3,one))
     print("Geometry cells", len(cells), flush=True)
@@ -133,7 +136,7 @@ def whole_cert():
                 if part:
                     check_poly(part, (pct,L,limit,one), (-100,X,cap,one))
         both = add(s,t)
-        coeff = add(mul(1000,both),add(mul(420,add(u,v)),mul(85,add(h,k))))
+        coeff = add(mul(w1,both),add(mul(w2,add(u,v)),mul(w3,add(h,k))))
 
         def translated(p, offset, floor):
             if not p:
@@ -143,19 +146,21 @@ def whole_cert():
             check_poly(p, (1,L,lin,one), (-1,X,term,one))
 
         # 5D - 4.8 I_1 >= .8 for either large-R orientation.
-        far,_ = split(reg,sub(Bplus,mul(20,X)))
-        translated(far,1920,320)
+        if check_far:
+            check(scale % 5 == 0)
+            far,_ = split(reg,sub(Bplus,mul(20,X)))
+            translated(far,24*scale//5,4*scale//5)
         # 5D - 2 I_1 >= .5 outside the central rectangle.
         central, small_x = split(reg,visible_x)
-        translated(small_x,800,200)
+        translated(small_x,2*scale,scale//2)
         if central:
             visible, small_l = split(central,visible_l)
-            translated(small_l,800,200)
+            translated(small_l,2*scale,scale//2)
             if visible:
                 for side,cap in enumerate((s,t)):
                     for part,second in addterm(visible,2,1,side):
-                        term = sub(coeff,mul(400,sub(cap,mul(2,second))))
-                        check_poly(part, (1,L,sub(head,mul(400,one)),one), (-1,X,term,one))
+                        term = sub(coeff,mul(scale,sub(cap,mul(2,second))))
+                        check_poly(part, (1,L,sub(head,mul(scale,one)),one), (-1,X,term,one))
 
         left,right = split(reg,sub(M,X))
         for piece,line,top,bot in [
@@ -167,7 +172,7 @@ def whole_cert():
             middle,outer = split(piece,line)
             for p,num,den in ((middle,top,bot),(outer,mul(F(1,5),one),one)):
                 if p:
-                    check_poly(p, (1,L,head,den), (-1,X,coeff,den), (-2000,L,num,one))
+                    check_poly(p, (1,L,head,den), (-1,X,coeff,den), (-5*scale,L,num,one))
     print("Geometry certified",len(cells),"polygons",flush=True)
 
 
@@ -558,7 +563,7 @@ def kernel(J,E):
         s3,s6=t3,t6
     return result
 
-def grid(n,n1,omega,M,L,B,J=100,ratio=1000):
+def grid(n,n1,omega,M,L,B,J=100,ratio=1000,*,ceiling=F(515,1000)):
     S=5*n1//4
     D,G,R=prefixes(S,M,B)
     a=[sum(gcd(i,30)==1 for i in range(x+1)) for x in range(30)]
@@ -600,7 +605,8 @@ def grid(n,n1,omega,M,L,B,J=100,ratio=1000):
     print('n',n,'cert',gm,dm,rm,'est',
           (gm/d)**(1/3)/float(rest),(dm/d**2)**(1/6)/float(rest),
           (rm/d)**(1/3)/float(rest),(gm*rm/d**2)**(1/6)/float(rest),flush=True)
-    check(max(dm,gm*rm,rm**2)<d**2*(F(515,1000)*rest)**6)
+    check(0 < rest <= 1)
+    check(max(dm,gm*rm,rm**2)<d**2*(ceiling*rest)**6)
     return gm,dm,rm
 
 def analytic():
@@ -612,6 +618,11 @@ def analytic():
     r=F(25,100)/h
     check(0<r<1-F(48,100))
     check(h**3*((1+r**2)/2)**2<target**3)
+    matrix_bounds(rows,target)
+
+
+def matrix_bounds(bands,small_cap,n_ratio=F(1)):
+    """Normal matrix estimates, retaining the specified upper bound on N/n."""
     # The periodic count has error at most two on every interval.
     residues=[i for i in range(30) if gcd(i,30)==1]
     check(len(residues)==8)
@@ -638,9 +649,10 @@ def analytic():
     check(F(5,3)*(F(4,15)*F(4,25)+F(2,100))**2<F(82,1000)**2)
     check(F(5,4)*F(82,1000)**2<F(204,1000)**3)
 
-    for n,m,w,l in rows:
+    for n,m,w,l in bands:
         a=3*w
-        check(F(1,n**(5000-a))<target**15000)
+        check(0 < a < 5000 and 0 < n_ratio <= 1)
+        check(n_ratio**a/n**(5000-a)<small_cap**15000)
         for length,h in [(F(905,10000),F(28,100)),
                          (F(651,10000),F(25,100))]:
             for c,r,ends in [(2,F(4,15),(7,80,5000)),(42,F(184,1000),(5000,5*n//4))]:
