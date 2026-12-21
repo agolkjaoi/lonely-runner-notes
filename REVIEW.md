@@ -18,6 +18,24 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 - In the ordinary integer setting an exact finite test can evaluate all times $t=j/(u+v)$ with $u,v\in V$, allowing $u=v$, and $0\le j\le u+v$. At a maximum the piecewise linear lower envelope changes from a positive to a negative slope. This test can be expensive for large speeds.
 - Use $V=\{1,\dots,q-1\}$ as a control for equality. An argument purporting to prove strict separation for every input must fail on this family.
 
+## Splitting the speeds with no upper bound on their size
+
+[scale-separation.md](notes/scale-separation.md) writes $V=gS\sqcup T$ with $k=|T|$ and $n=q-1$. Write $v/g=p_v/h_v$ in lowest terms for each $v\in T$. Check how the random lift in (2) separates the roles of the numerator and denominator. The speeds in $T$ need not be the largest.
+
+1. If $n\ge400$, $k\le n/3$ and every $p_v$ is at least nine times the mean of $S$, then $M(V)\le1/n$ would force an odd-support relation on $S$ with coefficients in $\{-1,0,1\}$. Check the interpolation of the Fejér kernels in §2, the small-distance case of (6), and the coefficient norms in (7).
+2. If $S$ is the initial segment through $\lfloor q/2\rfloor$ and $q\ge4$, the explicit numerator threshold in (13) and the following display is $O(q\log q)$. Verify the separate probability laws in (9) and (10) and the rounding when $2h_v/q$ is integral. For arbitrary $S$ of this size, (13a) uses the uniform bound of [endpoint.md](notes/endpoint.md).
+3. Section 4 assumes a counterexample with the fewest runners. Check that the strict failure of separation gives a longer interval for the tail cover at the original threshold. The resulting strict inequalities (14) and (15) concern every split with $1\le k<q/2$. They need not apply to tight sets.
+4. Section 5 assumes strict failure and separation for the prefixes of size at least $\lfloor q/2\rfloor$ and less than $n$. It bounds $v_n/v_{\lfloor q/2\rfloor}$ by $(4/3^{3/4})^q\exp(O(q^{3/4}\log q))$. Review the two boundary cases in (18), the component count and the reciprocal sum in §5.2. In §5.3 check which pairs of successive steps can use (20), the grouping from the right and the direction of the midpoint inequality. See (17) and (21) for finite bounds.
+
+## A nearly full lower half at height $13q/4$
+
+[height-13-4.md](notes/height-13-4.md) proposes that if $A\subseteq\{1,\ldots,\lfloor 13q/4\rfloor\}$, $|A|=q+o(q)$, $D_q(A)\to0$ and the number of holes through $\lfloor q/2\rfloor$ divided by $q$ has upper limit at most $1/3000$, then $|A\setminus\{1,\ldots,q-1\}|=o(q)$. This argument changes the assignment in §8 of the single-grid draft. It is independent of the band classification. The separation and measure corollaries use Proposition A and Proposition C respectively.
+
+1. Check the one-sided shift in (3)–(4) and the order of limits for the sieve in §2.2. In (6), include holes whose smallest available multiplier exceeds four. Check all five rows in §3.1 and the jump in the cumulative length used in (10).
+2. Distinguish the sets of unused speeds in (6) and (14). Check why a marked speed for an odd denominator in §5 forces a missing even integer, and why the restriction to half the interval for multiples of three prevents double counting.
+3. For (19), check the factor of two for the second residue when the denominator is even. For $d/q<1/7$, check the product of the count of units and the fraction of the shift interval. The numerical test for (20) does not establish these analytic reductions.
+4. Section 7 gives an independent separation argument when every speed is in the scaled range. Check the use of strict covering at the shift $1/2$, the exact accounting of marks and the short-interval estimate following (23). This part does not use Proposition A. The time $1/(gq)$ is obtained under the counterexample assumption only.
+
 ## Stability from one denominator near $q$ or $2q$
 
 [single-grid.md](notes/single-grid.md) proposes the following sufficient condition. For some absolute $\epsilon>0$ and all sufficiently large $q$, suppose at most $\epsilon q$ speeds exceed $4q$. One integer $d$ satisfying
@@ -101,6 +119,8 @@ From the repository root, use Python 3.10 or newer and run `python -B check.py`.
 
 | Command | Scope |
 |---|---|
+| `python -B checks/scale_separation.py` | Checks 23,400 lift counts, 14,682 kernel coefficients, 511 subset parity examples and 11,970 integrals. Compares bounds with exact interval unions in 422 examples. Tests 2,148 boundary cases, the grouping of step indices and the midpoint product. |
+| `python -B checks/height_13_4.py` | Checks the affine pieces, 17 breakpoints after averaging over 5, moment bounds and the final inequalities. Also tests 70,158 upper-window incidences and 274,040 lower-window cases. |
 | `python -B checks/free_bands.py` | Enumerates fibers of orders 7, 11 and 13, verifies both SAT refutations and reduces the 400 states modulo 12 to four endpoint pairs. |
 | `python -B checks/single_grid.py` | Checks (4) on 22,143 vectors, the multiplier sets and 89,100 shared-factor examples. Enumerates 4,626 assignments and checks 190 residue and breakpoint pairs, the seven positive breakpoints of the two bounds and the product estimate. |
 | `python -B checks/endpoint.py` | Enumerates contacts in 33 actual covers and checks the exponential moment, the original bound in (16a), the regression at $p=1103$, the prime tail and the gap between the final bounds. |
