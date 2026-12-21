@@ -18,12 +18,21 @@ For any subset $A$ use the **original** threshold $1/q$ and define $D_q(A)$ as t
 - In the ordinary integer setting an exact finite test can evaluate all times $t=j/(u+v)$ with $u,v\in V$, allowing $u=v$, and $0\le j\le u+v$. At a maximum the piecewise linear lower envelope changes from a positive to a negative slope. This test can be expensive for large speeds.
 - Use $V=\{1,\dots,q-1\}$ as a control for equality. An argument purporting to prove strict separation for every input must fail on this family.
 
+## Revised uniform bound from endpoint overlaps
+
+[endpoint-210.md](notes/endpoint-210.md) proposes $M(V)>(1+1/210)/(2n)=211/(420n)$ for $n=q-1\ge2$ and zero initial phases. This strengthens the supplied $1/250$ draft. The argument is self-contained. The earlier $1/30000$ proof and its correction are preserved separately.
+
+1. In (G1)–(G3), retain the crossing interval with the furthest right endpoint and subtract the overlap once. Check the two widths, the cases in (G5), and the reciprocal orientation in §5. For (G8), the prime 2 may still contribute at full width. Check the two one-term bounds before summing over rows.
+2. In §6, derive the cancellation factor $ab$ and the interval of incomparable divisors. Check the symmetric chain decomposition and how repeated prime factors limit the number of choices to 6, 20 or 26. In §7 the mismatch penalty contains $W$. Check the tail integral, the lower bound in (1) and the allocation of cross-class losses outside the largest class. These steps would force $n>170000$.
+3. Verify the weighted tail calculation in (G9)–(G11) and (3) without assuming independence between the overlap and the indicators. At the maximum in §9, check that the edge marginals coincide with the optimized distributions. In §10 check the common median, both tails, the exponent $207/250$ and the integral beyond $10^5$.
+4. For (9)–(13), verify cancellation on retained edges, the factor $1/(1+z)$ in the matrix entries before taking powers, and both signs in the count modulo 30 used for (12a). Check both estimates at $T=5000$. Section 13 returns to the measure before deleting edges. For this revised choice of weights and exponents, the lower bound exceeds $0.505$ and the upper bound is below $0.502$. The original constants are listed in §14 for comparison.
+
 ## Splitting the speeds with no upper bound on their size
 
 [scale-separation.md](notes/scale-separation.md) writes $V=gS\sqcup T$ with $k=|T|$ and $n=q-1$. Write $v/g=p_v/h_v$ in lowest terms for each $v\in T$. Check how the random lift in (2) separates the roles of the numerator and denominator. The speeds in $T$ need not be the largest.
 
 1. If $n\ge400$, $k\le n/3$ and every $p_v$ is at least nine times the mean of $S$, then $M(V)\le1/n$ would force an odd-support relation on $S$ with coefficients in $\{-1,0,1\}$. Check the interpolation of the Fejér kernels in §2, the small-distance case of (6), and the coefficient norms in (7).
-2. If $S$ is the initial segment through $\lfloor q/2\rfloor$ and $q\ge4$, the explicit numerator threshold in (13) and the following display is $O(q\log q)$. Verify the separate probability laws in (9) and (10) and the rounding when $2h_v/q$ is integral. For arbitrary $S$ of this size, (13a) uses the uniform bound of [endpoint.md](notes/endpoint.md).
+2. If $S$ is the initial segment through $\lfloor q/2\rfloor$ and $q\ge4$, the explicit numerator threshold in (13) and the following display is $O(q\log q)$. Verify the separate probability laws in (9) and (10) and the rounding when $2h_v/q$ is integral. For arbitrary $S$ of this size, (13a) uses [endpoint.md](notes/endpoint.md). Applying [endpoint-210.md](notes/endpoint-210.md) instead gives the factor 105 in (13b).
 3. Section 4 assumes a counterexample with the fewest runners. Check that the strict failure of separation gives a longer interval for the tail cover at the original threshold. The resulting strict inequalities (14) and (15) concern every split with $1\le k<q/2$. They need not apply to tight sets.
 4. Section 5 assumes strict failure and separation for the prefixes of size at least $\lfloor q/2\rfloor$ and less than $n$. It bounds $v_n/v_{\lfloor q/2\rfloor}$ by $(4/3^{3/4})^q\exp(O(q^{3/4}\log q))$. Review the two boundary cases in (18), the component count and the reciprocal sum in §5.2. In §5.3 check which pairs of successive steps can use (20), the grouping from the right and the direction of the midpoint inequality. See (17) and (21) for finite bounds.
 
@@ -52,7 +61,7 @@ would imply $M(V)\ge1/q$. The argument gives no numerical value for $\epsilon$. 
 3. Section 8 has a separate claim. If $D_q(V)\to0$ and only $o(q)$ speeds exceed $3q$, let $L_0$ count the missing integers through $\lfloor q/2\rfloor$. The proposed bound on speeds at least $q$ coprime to 30 is $6L_0+o(q)$. The supplied draft had coefficient $2184/59$. Check the extra length $(x-1/2)/20$ for type II, the two cases modulo 5, and the averaging over all integers in (10a). The deduction of stability when $L_0=o(q)$ also uses the band argument.
 4. Section 7 exhibits an obstruction to discarding arbitrary exceptions on a single grid after rescaling. Under the distance assumption of §10.1, §10.2 extends the prime count to families of composite denominators. Check the lower bound (15), the order of summation leading to (16) and the maximum multiplicity $R$ of a shared prime. The prime-sized estimate (14) additionally needs a power lower bound on every prime factor.
 
-## Uniform lower bound from interval endpoints
+## Earlier uniform lower bound from interval endpoints
 
 [endpoint.md](notes/endpoint.md) proposes $M(V)>(1+1/30000)/(2n)$ for every set of $n\ge2$ distinct positive integer speeds, with all initial phases zero. This is a revision of a supplied draft with relative improvement $10^{-8}$. It is self-contained and still falls short of $1/(n+1)$. There is no claim of formal verification or priority.
 
@@ -119,6 +128,7 @@ From the repository root, use Python 3.10 or newer and run `python -B check.py`.
 
 | Command | Scope |
 |---|---|
+| `python -B checks/endpoint_210.py` | Reproduces the original $1/250$ comparison and checks the $1/210$ constants, including 30 covers at two widths, 2,580 pair tests, divisor counts, prime distributions, both tails and matrix bounds. |
 | `python -B checks/scale_separation.py` | Checks 23,400 lift counts, 14,682 kernel coefficients, 511 subset parity examples and 11,970 integrals. Compares bounds with exact interval unions in 422 examples. Tests 2,148 boundary cases, the grouping of step indices and the midpoint product. |
 | `python -B checks/height_13_4.py` | Checks the affine pieces, 17 breakpoints after averaging over 5, moment bounds and the final inequalities. Also tests 70,158 upper-window incidences and 274,040 lower-window cases. |
 | `python -B checks/free_bands.py` | Enumerates fibers of orders 7, 11 and 13, verifies both SAT refutations and reduces the 400 states modulo 12 to four endpoint pairs. |
